@@ -1,0 +1,35 @@
+\newpage
+\section{\tr{Minimizers and the lower limit}{最优集合与下极限}}
+\tr{Sort $\ph(j)$ for $j\in\J$ in nondecreasing order, keeping repetitions. Write $t_k$ for the $k$th value. For $n=k+1\ge2$ put $t=t_k$. By \eqref{kappa} we have $t_k\sim k/\kappa$. We call the indices with a common totient value a level.}
+{将 $j\in\J$ 的 $\ph(j)$ 按非降顺序排列，保留重数。记第 $k$ 项为 $t_k$，当 $n=k+1\ge2$ 时令 $t=t_k$。由式~\eqref{kappa} 有 $t_k\sim k/\kappa$。我们把欧拉函数值相同的下标称为一层。}
+
+\lead{The exchange argument.}{交换论证。}
+\tr{Apart from length 1, a minimizer selects the $k$ smallest totient values, with choices possible in the last level. To see this, note that $\ph(i)\le\ph(j)$ if $i\mid j$. The bounds \eqref{weights} order the weights strictly whenever the totients differ by at least 2. The only remaining case compares index 2 with indices $3,4,6$, of weights $b^2+b+1,b^2+1,b^2-b+1$, respectively. These exceed $b+1$ except for $\Phi_2(2)=\Phi_6(2)=3$.}
+{除长度 1 外，最优集选取最小的 $k$ 个欧拉函数值，最后一层可能有多种选择。事实上，$i\mid j$ 蕴含 $\ph(i)\le\ph(j)$。若两值相差至少 2，式~\eqref{weights} 给出权重的严格次序。仅余下标 2 与下标 $3,4,6$ 的比较，后三者的权重分别为 $b^2+b+1,b^2+1,b^2-b+1$。除 $\Phi_2(2)=\Phi_6(2)=3$ 外，它们均大于 $b+1$。}
+
+\tr{Suppose the greatest selected level exceeds the smallest omitted level. Remove the largest selected index in the former and insert the smallest omitted index in the latter. No selected multiple needs the removed index, and all proper divisors needed by the inserted index remain selected. Equality of weights is impossible because an admissible set containing 6 must contain 2. This exchange lowers the cost, a contradiction. Thus}
+{若最高已选层高于最低未选层，就删去前者中最大的已选下标，加入后者中最小的未选下标。已选集合没有依赖被删下标的真倍数，新下标所需的全部真约数仍保留。因包含 6 的容许集必含 2，权重不可能相等。此次交换降低了代价，产生矛盾。故}
+\[
+ \log_b B_n=\sum_{i=1}^{k}t_i+O(k)\sim n^2/(2\kappa).
+\]
+
+\lead{A product bound.}{乘积上界。}
+\tr{Every fixed eligible length eventually occurs in every minimizer. By \eqref{atom}, its boundary product tends to 1, so $Q_n\ge\A(1-o(1))$. For $t_k\le y\le t_{k+1}$ set $z=b^y$. Dropping the closure requirement and using nonnegative coefficients gives}
+{每个固定的可用长度最终都会出现在所有最优集中。由式~\eqref{atom}，最优集的边界乘积趋于 1，因此 $Q_n\ge\A(1-o(1))$。对 $t_k\le y\le t_{k+1}$ 令 $z=b^y$。放宽封闭性条件，利用系数非负性得}
+\begin{equation}\label{U}
+ \frac{Q_n}{\A}\le U_n(z):= B_n z^{-k}\prod_{j\in\J}(1+z/w_j)
+ \le\exp(2H(y)),\quad H(y)=\sum_{s\ge1}r_s b^{-|s-y|}.
+\end{equation}
+\tr{Indeed, the selected factors become $1+w_j/z$. Apply \eqref{weights} and $\log(1+v)\le v$. At $y=t$, the terms with $|s-t|\le\eta t$ contribute at most $2\kappa\eta t+o(t)$ for fixed $0<\eta<1$. The rest contribute $O(t b^{-\eta t})$ since $r_s=O(s)$. Hence $H(t)=o(t)$ and $\log Q_n=o(n)$.}
+{其中已选因子变成 $1+w_j/z$，再用式~\eqref{weights} 和 $\log(1+v)\le v$。取 $y=t$。对固定 $0<\eta<1$，满足 $|s-t|\le\eta t$ 的项贡献至多为 $2\kappa\eta t+o(t)$。由 $r_s=O(s)$，其余项贡献 $O(t b^{-\eta t})$。故 $H(t)=o(t)$ 且 $\log Q_n=o(n)$。}
+
+\lead{Finding the low values.}{寻找低谷。}
+\tr{The number $V(X)$ of distinct totients up to $X$ is $o(X)$ by Pillai's bound, recalled in~\cite[Section 1.1]{Ford}. Summing over integer $y$ and using Cauchy--Schwarz gives}
+{由 Pillai 的估计（参见~\cite[第 1.1 节]{Ford}），不超过 $X$ 的不同欧拉函数值个数 $V(X)=o(X)$。对整数 $y$ 求和并应用柯西不等式，得}
+\[
+ \sum_{1\le y\le X}\sqrt{H(y)}
+ \ll \sum_{s\le2X}\sqrt{r_s}+o(1)
+ \le\sqrt{V(2X)N(2X)}+o(1)=o(X).
+\]
+\tr{Here $\sqrt{\sum u_i}\le\sum\sqrt{u_i}$ for nonnegative terms, the geometric kernel has bounded sum, and the tail $s>2X$ is negligible. Choose integers $y\to\infty$ with $H(y)\to0$. Taking $k=N(y)\to\infty$ in \eqref{U} proves the lower limit in \eqref{first}.}
+{这里用到非负项满足 $\sqrt{\sum u_i}\le\sum\sqrt{u_i}$，几何核的和有界，且 $s>2X$ 的尾部可忽略。取整数 $y\to\infty$ 使 $H(y)\to0$，在式~\eqref{U} 中令 $k=N(y)\to\infty$，即得式~\eqref{first} 中的下极限。}

@@ -1,0 +1,52 @@
+% Both editions share all displayed mathematics, labels and references.
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=153mm,height=240mm,top=29mm,headheight=16pt,headsep=9mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,
+  BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmathfont{STIXTwoMath-Regular.otf}
+\ifzh
+  \usepackage{xeCJK}
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}
+  \linespread{1.23}
+  \setlength\parindent{2em}
+\else
+  \linespread{1.115}
+  \setlength\parindent{1.45em}
+\fi
+\usepackage{fancyhdr,titlesec,xcolor,graphicx,booktabs}
+\usepackage[unicode,colorlinks=true,allcolors=link]{hyperref}
+\definecolor{link}{HTML}{184A62}
+\definecolor{grayink}{HTML}{4C565D}
+\newcommand{\tr}[2]{\ifzh#2\else#1\fi}
+\newcommand{\engtitle}{Density fluctuations for integers with a prescribed number of repunit divisors}
+\newcommand{\zhtitle}{全 1 约数计数与整数集的密度波动}
+\ifzh\hypersetup{pdftitle={\zhtitle},pdflang=zh-CN}\else
+\hypersetup{pdftitle={\engtitle},pdflang=en}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{grayink}\tr{Density fluctuations}{全 1 约数计数的密度波动}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage}}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{\tr{Theorem}{定理}}
+\newtheorem{lemma}{\tr{Lemma}{引理}}
+\renewcommand{\proofname}{\tr{Proof}{证明}}
+\renewcommand{\refname}{\tr{References}{参考文献}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Zb}{\mathcal Z_b}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\J}{\mathcal J}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\logt}{\log_{10}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\lit}[1]{\textit{#1}}
+\newcommand{\entry}[1]{\href{https://oeis.org/#1}{#1}}

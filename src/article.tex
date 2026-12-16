@@ -1,0 +1,66 @@
+\input{format.tex}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\alpha}
+\newcommand{\lead}[2]{\par\medskip\noindent\textbf{\tr{#1}{#2}}\enspace}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\plog}{\log^{+}}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\fontsize{18}{22}\selectfont\bfseries
+\tr{Density fluctuations for integers with a\\[2pt] prescribed number of repunit divisors}{\zhtitle}\par}
+\vspace{6pt}
+{\small\color{grayink}\tr{Research manuscript \quad 17 December 2026}{研究稿\quad 2026 年 12 月 17 日}}
+\end{center}
+\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}}
+\item[]\small\textbf{\tr{Abstract.}{摘要}}\enspace
+\tr{Fix a base $b\ge2$ and a positive integer $D$. Among the integers coprime to $D$, consider those with exactly $n$ base-$b$ repunit divisors. We compare the natural density of this set with the reciprocal of its least member. The ratio has lower limit $\ph(D)/D$. For each fixed $C>0$, it exceeds $n^C$ on a set of indices of density one. The proof transfers estimates for the multiplicity of Euler's totient to weighted families of divisor-closed sets. We give a coefficient approximation with an exponentially small absolute error.}
+{固定进制 $b\ge2$ 和正整数 $D$。在与 $D$ 互素的正整数中，考察恰有 $n$ 个 $b$ 进制全 1 数约数的整数。我们比较这个集合的自然密度与其最小元素的倒数。两者之比的下极限为 $\ph(D)/D$，但对任意固定幂次，该比值在密度为 1 的下标集合上超过 $n$ 的这一幂。证明把欧拉函数重数估计转用于带权的约数封闭集族。我们还给出绝对误差呈指数衰减的系数近似。}
+\end{list}
+
+\section{\tr{The question and the main theorem}{问题与主定理}}
+\tr{Fix integers $b\ge2$ and $D\ge1$. Write $R_j=(b^j-1)/(b-1)$ for the integer whose $b$-ary expansion consists of $j$ ones. We include $R_1=1$ and set $R_0=0$ for use in recurrences. For positive integers $m,n$ put}
+{固定整数 $b\ge2$ 和 $D\ge1$。记 $R_j=(b^j-1)/(b-1)$，即 $b$ 进制展开由 $j$ 个 1 组成的数。其中包括 $R_1=1$，另约定 $R_0=0$ 供递推使用。对正整数 $m,n$，令}
+\[
+ \LL(m)=\{j\ge1:R_j\mid m\},\qquad E_n=\{m\ge1:\gcd(m,D)=1,\ |\LL(m)|=n\}.
+\]
+\tr{Set $B_n=\min E_n$, $\rho_n=\lim_{x\to\infty}x^{-1}\#(E_n\cap[1,x])$ and $Q_n=B_n\rho_n$. The denominator counts all positive integers. Since the multiples of $B_n$ have density $1/B_n$, the ratio $Q_n$ measures how well that single scale describes the frequency of the count $n$.}
+{设 $B_n=\min E_n$，$\rho_n=\lim_{x\to\infty}x^{-1}\#(E_n\cap[1,x])$，$Q_n=B_n\rho_n$。密度以全体正整数为基准。由于 $B_n$ 的倍数集的密度为 $1/B_n$，比值 $Q_n$ 衡量这一单一尺度对计数 $n$ 出现频率的描述效果。}
+
+\tr{The choice $(b,D)=(10,1)$ links the count in \entry{A083230} to the minimum in \entry{A340549}~\cite{OE}. With $D=210$ the same count describes the Zuckerman divisors of integers coprime to 210. The latter connection motivated the question and is detailed in Section 9.}
+{取 $(b,D)=(10,1)$，便将 \entry{A083230} 的计数与 \entry{A340549} 的最小值联系起来~\cite{OE}。改取 $D=210$，则此计数恰为与 210 互素的整数的 Zuckerman 约数个数。后一联系是本文的研究动机，详见第 9 节。}
+
+\begin{theorem}\label{main}
+\tr{For every fixed $b,D$ as above, both $B_n$ and $\rho_n$ exist for every $n$, and $\rho_n>0$. With $\ph$ denoting Euler's totient, $\A=\ph(D)/D$ and $\kappa>0$ as in \eqref{kappa},}
+{对上述任意固定的 $b,D$，每个 $n$ 对应的 $B_n$ 和 $\rho_n$ 均存在，且 $\rho_n>0$。记欧拉函数为 $\ph$，令 $\A=\ph(D)/D$，$\kappa>0$ 由式~\eqref{kappa} 确定，则}
+\begin{equation}\label{first}
+ \log_b B_n\sim n^2/(2\kappa),\qquad
+ \log Q_n=o(n),\qquad \liminf_{n\to\infty}Q_n=\A .
+\end{equation}
+\tr{For every fixed $\eps>0$, outside a set of $n$ of natural density zero,}
+{对每个固定的 $\eps>0$，除去一个自然密度为零的下标集合，有}
+\begin{equation}\label{normal}
+ K(n)^{1/2-\eps}<\log Q_n<K(n)^{3/2+\eps},
+ \qquad K(x)=(\log x)^{(\log\log x)(\log\log\log x)} .
+\end{equation}
+\end{theorem}
+\tr{Unsubscripted logarithms are natural. Taking $\eps=1/4$ gives $Q_n>n^C$ for almost all $n$ for each fixed $C>0$, since $K(n)^{1/4}/\log n\to\infty$. The exceptional indices include a subsequence on which $Q_n\to\A$.}
+{不标底数的对数均为自然对数。取 $\eps=1/4$，由于 $K(n)^{1/4}/\log n\to\infty$，对每个固定的 $C>0$，几乎所有 $n$ 都满足 $Q_n>n^C$。例外下标中包含一个使 $Q_n\to\A$ 的子序列。}
+
+\tr{The proof uses the relative frequency of different sets of lengths. The decisive step is a two-sided comparison with totient multiplicity (Theorem~\ref{compare}). Section 7 controls the error from ignoring divisibility relations between different totient values.}
+{证明利用不同长度集合出现的相对频率。关键步骤是与欧拉函数重数的双向比较（定理~\ref{compare}）。第 7 节估计忽略不同欧拉函数值所对应长度间的整除关系带来的误差。}
+\par\medskip
+{\small\noindent\textbf{MSC 2020}\enspace 11A63, 11B05, 11N64.\quad
+\textbf{\tr{Keywords.}{关键词}}\enspace\tr{Repunits, natural density, totient multiplicity.}{全 1 数，自然密度，欧拉函数重数。}\par}
+
+\input{structure.tex}
+\input{count.tex}
+\input{extremes.tex}
+\input{transfer.tex}
+\input{normal.tex}
+\input{coeff.tex}
+\input{numerics.tex}
+\input{refs.tex}
+\end{document}

@@ -1,0 +1,28 @@
+\newpage
+\section{\tr{Specializations and scope}{特例与适用范围}}
+\tr{With $b=10,D=1$, $|\LL(m)|$ is OEIS \entry{A083230} and $B_n$ is \entry{A340549}~\cite{OE}. In particular the lower limit is 1. More generally, for each fixed base $b$ this specialization gives an unrestricted theorem for repunit divisors.}
+{当 $b=10,D=1$ 时，$|\LL(m)|$ 为 OEIS 的 \entry{A083230}，$B_n$ 为 \entry{A340549}~\cite{OE}。特别地，下极限为 1。更一般地，对每个固定进制 $b$，取 $D=1$ 即得到不附加互素条件的全 1 约数定理。}
+
+\tr{A base-$b$ Zuckerman number is a positive integer divisible by the positive product of its digits~\cite{HS}. Take $D$ to be the product of the primes less than $b$. If $\gcd(m,D)=1$, every Zuckerman divisor of $m$ has only digits 1, as any larger digit would contribute a prime factor of $D$. Conversely every repunit is a Zuckerman number. For $b=10$ this gives $D=210$ and the lower limit $8/35$.}
+{在 $b$ 进制下，数字积为正且能被自身数字积整除的正整数称为 Zuckerman 数~\cite{HS}。取 $D$ 为小于 $b$ 的全部素数之积。若 $\gcd(m,D)=1$，则 $m$ 的每个 Zuckerman 约数只能由 1 组成，因为任何更大的数字都会引入 $D$ 的素因子。反过来，全 1 数必为 Zuckerman 数。当 $b=10$ 时，得到 $D=210$，下极限为 $8/35$。}
+
+\tr{Schott's \entry{A335038} asks for the least integer with exactly $n$ decimal Zuckerman divisors. The construction $R_{2^{n-1}}$ already appears in a public Lean proof~\cite{OMA}. Indeed the eligible lengths in this example are precisely the divisors of $2^{n-1}$. Our theorem concerns the frequency of prescribed counts. For $D=210$, $B_n$ is only an upper bound for the unrestricted minimum in \entry{A335038}. For instance $B_2=11$, whereas the unrestricted minimum is 2.}
+{Schott 的 \entry{A335038} 考察恰有 $n$ 个十进制 Zuckerman 约数的最小整数。构造 $R_{2^{n-1}}$ 已见于公开的 Lean 证明~\cite{OMA}。在这个例子中，出现的长度恰为 $2^{n-1}$ 的正约数。本文定理研究给定计数的出现频率。当 $D=210$ 时，$B_n$ 仅给出 \entry{A335038} 原最小值的上界。例如 $B_2=11$，而原最小值为 2。}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength\itemsep{2.4pt}\setlength\parskip{0pt}
+\bibitem{Bat} P. T. Bateman, The distribution of values of the Euler function, \lit{Acta Arith.} \textbf{21} (1972), 329--345. \doi{10.4064/aa-21-1-329-345}.
+\bibitem{Ford} K. Ford, The distribution of totients, \lit{Ramanujan J.} \textbf{2} (1998), 67--151. \href{https://arxiv.org/abs/1104.3264}{arXiv:1104.3264}.
+\bibitem{HS} Q. He and C. Sanna, Counting numbers that are divisible by the product of their digits, \lit{J. Number Theory} \textbf{272} (2025), 34--59. \doi{10.1016/j.jnt.2025.01.002}.
+\bibitem{LP} F. Luca and P. Pollack, An arithmetic function arising from Carmichael's conjecture, \lit{J. Théor. Nombres Bordeaux} \textbf{23} (2011), 697--714. \doi{10.5802/jtnb.783}.
+\bibitem{Now} A. Nowicki, Strong divisibility and LCM-sequences, \lit{Amer. Math. Monthly} \textbf{122} (2015), 958--966. \href{https://arxiv.org/abs/1310.2416}{arXiv:1310.2416}.
+\bibitem{OE} OEIS Foundation Inc., \lit{The On-Line Encyclopedia of Integer Sequences}, \entry{A083230}, \entry{A335038}, \entry{A340549}.
+\bibitem{PR} C. Pomerance and S. Rubinstein-Salzedo, Cyclotomic coincidences, \lit{Exp. Math.} \textbf{31} (2022), 596--605. \doi{10.1080/10586458.2019.1660741}. \href{https://math.dartmouth.edu/~carlp/Cyclo081919.pdf}{\tr{Author version}{作者版}}.
+\bibitem{San} C. Sanna, On the l.c.m. of random terms of binary recurrence sequences, \lit{J. Number Theory} \textbf{213} (2020), 221--231. \doi{10.1016/j.jnt.2019.12.004}.
+\bibitem{OMA} xor2k, \href{https://github.com/lefttosolve2/open-math-agents/pull/57428}{oeis-a335038}, \lit{Open Math Agents}, \tr{PR \#57428, 29 November 2026}{合并请求 \#57428，2026 年 11 月 29 日}.
+\end{thebibliography}
+\endgroup
+\vfill
+{\footnotesize\color{grayink}\noindent\tr{Disclosure. OpenAI Codex was used in developing the proofs, computations, manuscript and translation. This draft has not undergone external peer review or formal verification.}
+{说明。数学推导、计算、写作和翻译均使用了 OpenAI Codex。本稿尚未经过外部同行评审或形式化验证。}\par}

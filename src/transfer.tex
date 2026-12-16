@@ -1,0 +1,43 @@
+\newpage
+\section{\tr{A comparison with totient multiplicity}{与欧拉函数重数的比较}}
+\tr{For $n=k+1$ set $t=t_k$, $m=r_t$, $h=k-N(t-1)$ and $d=\min(h,m-h)$. Thus $1\le h\le m$ is the number of indices taken from the last level. Put $L_n=1+\plog Q_n$, where $\plog u=\max(\log u,0)$.}
+{对 $n=k+1$，令 $t=t_k$、$m=r_t$、$h=k-N(t-1)$、$d=\min(h,m-h)$。于是 $1\le h\le m$ 是从最后一层选取的下标个数。记 $L_n=1+\plog Q_n$，其中 $\plog u=\max(\log u,0)$。}
+
+\begin{lemma}\label{exchange}
+\tr{Uniformly for $n\ge2$, $1+d\ll L_n\ll 1+H(t)$. The implicit constants may depend on $b,D$.}
+{对所有 $n\ge2$，一致地有 $1+d\ll L_n\ll 1+H(t)$。隐含常数可以依赖于 $b,D$。}
+\end{lemma}
+\begin{proof}
+\tr{The upper bound follows from \eqref{U}. Within one level, proper divisibility occurs only in pairs $j,2j$ with $j$ odd. In fact multiplying an index by a prime $p$ multiplies its totient by $p$ or $p-1$. Equality occurs only upon introducing 2 for the first time. Thus the level consists of chains of size one or two.}
+{上界来自式~\eqref{U}。同层的真整除关系只会出现在 $j,2j$ 这样的二元组内，其中 $j$ 为奇数。事实上，将下标乘以素数 $p$ 时，欧拉函数值乘以 $p$ 或 $p-1$。只有首次引入 2 时才可能相等。因此每层由长度为 1 或 2 的链组成。}
+
+\tr{Fix a minimizer. At least $h/2$ chains contain a selected index, and at least $(m-h)/2$ contain an omitted index. Choose $v=\lfloor d/4\rfloor$ distinct chains of the first kind. At least $v$ chains of the second kind remain disjoint from them. Match $v$ of these with the first group. In each matched pair of chains one may remove the last selected index from the first and insert the first omitted index into the second.}
+{固定一个最优集。至少有 $h/2$ 条链含已选下标，至少有 $(m-h)/2$ 条链含未选下标。选取第一类中的 $v=\lfloor d/4\rfloor$ 条不同链。第二类中与之不重合的链仍至少有 $v$ 条。取其中 $v$ 条与前一组逐一配对。对每对链，可以移除第一条链中最后一个已选下标，加入第二条链中第一个未选下标。}
+
+\tr{Every subset of these swaps is feasible and gives a distinct pattern. By \eqref{weights}, each swap increases the cost by a factor of at most 4. The boundary products in \eqref{atom} are at least $c=\prod_{j\in\J}(1-1/w_j)>0$, independently of the choices. Summing the contributions of all subsets yields}
+{这些交换的任意子集都可同时实施，且给出不同的模式。由式~\eqref{weights}，每次交换至多使代价变为原来的 4 倍。式~\eqref{atom} 的边界乘积有统一下界 $c=\prod_{j\in\J}(1-1/w_j)>0$。将所有交换子集的贡献相加，得}
+\[
+ Q_n\ge\A c\sum_{i=0}^{v}\binom vi4^{-i}=\A c(5/4)^v.
+\]
+\tr{Taking logarithms and using $L_n\ge1$ proves the lower bound.}
+{取对数并利用 $L_n\ge1$ 即得下界。}
+\end{proof}
+
+\begin{theorem}\label{compare}
+\tr{For every fixed $0<\beta<1$,}
+{对任意固定的 $0<\beta<1$，有}
+\begin{equation}\label{mom}
+ \sum_{1\le k\le X}\left(\frac{L_{k+1}}{a_{t_k}}
+       +\left(\frac{a_{t_k}}{L_{k+1}}\right)^\beta\right)\ll_{b,D,\beta} X .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\tr{For $k\le X$ we have $t_k\le c_1X$. At each occupied level $t$ the first summand contributes $O(r_t(1+H(t))/a_t)=O(1+H(t))$. Summing $H(t)$ costs $O(X)$ by \eqref{kappa} and the geometric kernel, splitting at $s=2c_1X$. As $h$ runs through a level, each $d$ occurs at most twice. By Lemma~\ref{exchange}, the second summand contributes at most}
+{当 $k\le X$ 时，$t_k\le c_1X$。在每个非空层 $t$ 上，第一项的总贡献为 $O(r_t(1+H(t))/a_t)=O(1+H(t))$。在 $s=2c_1X$ 处分割，由式~\eqref{kappa} 和几何核可知 $H(t)$ 的总和为 $O(X)$。当 $h$ 遍历一层时，每个 $d$ 至多出现两次。由引理~\ref{exchange}，第二项在该层的总贡献至多为}
+\[
+ O_\beta\left(a_t^\beta\sum_{j=1}^{r_t}j^{-\beta}\right)
+ =O_\beta(a_t^\beta r_t^{1-\beta})=O_\beta(a_t).
+\]
+\tr{This also bounds a partial level. Now use $A(c_1X)=O(X)$.}
+{同一界也适用于未遍历完的层。再用 $A(c_1X)=O(X)$ 即可。}
+\end{proof}

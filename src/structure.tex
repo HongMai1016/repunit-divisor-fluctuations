@@ -1,0 +1,38 @@
+\newpage
+\section{\tr{Exact densities of divisor patterns}{约数模式的精确密度}}
+\tr{Define $\Hh=\{j\ge1:\gcd(R_j,D)=1\}$ and $\J=\Hh\setminus\{1\}$. A finite nonempty subset $S$ of $\Hh$ is admissible if it contains the positive divisors of every member. Let $\partial S$ consist of the $j\in\Hh\setminus S$ whose proper divisors all belong to $S$. Write}
+{令 $\Hh=\{j\ge1:\gcd(R_j,D)=1\}$，$\J=\Hh\setminus\{1\}$。若 $\Hh$ 的有限非空子集 $S$ 包含每个元素的全部正约数，就称 $S$ 为容许集。记 $\partial S$ 为所有真约数均属于 $S$ 的 $j\in\Hh\setminus S$ 构成的集合。设}
+\[
+ M(S)=\lcm_{j\in S}R_j,\qquad w_j=\Phi_j(b)\quad(j>1),
+\]
+\tr{where $\Phi_j$ is the $j$th cyclotomic polynomial and $\ph$ denotes Euler's totient. We use the bounds of Pomerance and Rubinstein-Salzedo~\cite[Corollary 4.4]{PR}}
+{其中 $\Phi_j$ 是第 $j$ 个分圆多项式，$\ph$ 表示欧拉函数。我们使用 Pomerance 与 Rubinstein-Salzedo 的界~\cite[推论 4.4]{PR}}
+\begin{equation}\label{weights}
+ \tfrac12 b^{\ph(j)}< w_j < 2 b^{\ph(j)}\qquad(j>1).
+\end{equation}
+\tr{In particular $w_j>1$ and $\sum_{j>1}w_j^{-1}<\infty$, since $\ph(j)^2/j=\prod_{p^a\parallel j}p^{a-2}(p-1)^2\ge1/2$.}
+{特别地，$w_j>1$ 且 $\sum_{j>1}w_j^{-1}<\infty$，因为 $\ph(j)^2/j=\prod_{p^a\parallel j}p^{a-2}(p-1)^2\ge1/2$。}
+
+\begin{lemma}\label{law}
+\tr{For every admissible $S$, $M(S)=\prod_{j\in S\setminus\{1\}}w_j$ and}
+{对每个容许集 $S$，有 $M(S)=\prod_{j\in S\setminus\{1\}}w_j$，且}
+\begin{equation}\label{atom}
+ \dens\{m\ge1:\gcd(m,D)=1,\ \LL(m)=S\}
+ =\frac{\A}{M(S)}\prod_{j\in\partial S}(1-w_j^{-1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\tr{We give the prime-power argument behind strong divisibility~\cite{Now,San}. The identity $R_{qj+r}=R_r+b^rR_j\sum_{i=0}^{q-1}b^{ij}$ gives $\gcd(R_i,R_j)=R_{\gcd(i,j)}$ by the Euclidean algorithm. Hence a prime power $p^a$ occurring first at length $r(p^a)$ divides $R_j$ exactly when $r(p^a)\mid j$. Its contribution is one factor $p$. Comparing with the cyclotomic factorization gives}
+{我们采用强整除序列的素数幂论证~\cite{Now,San}。由恒等式 $R_{qj+r}=R_r+b^rR_j\sum_{i=0}^{q-1}b^{ij}$ 和辗转相除法得 $\gcd(R_i,R_j)=R_{\gcd(i,j)}$。因此，首次出现于长度 $r(p^a)$ 的素数幂 $p^a$ 整除 $R_j$，当且仅当 $r(p^a)\mid j$。每个素数幂贡献一个因子 $p$。与分圆分解比较得}
+\[
+ R_j=\prod_{\substack{d\mid j\\d>1}} w_d,\qquad w_d=\prod_{r(p^a)=d}p\quad(d>1).
+\]
+\tr{Taking the union of the prime powers gives the asserted product for $M(S)$. The ranks of powers of a fixed prime form a divisibility chain. Thus the boundary weights are pairwise coprime, as no two boundary lengths divide one another. They are also coprime to $D$.}
+{把出现的素数幂取并，便得 $M(S)$ 的乘积公式。同一素数各次幂首次出现的下标构成整除链。由于边界长度两两互不整除，边界权重两两互素，且都与 $D$ 互素。}
+
+\tr{Write $m=M(S)q$. Adjoining $j\in\partial S$ multiplies $M(S)$ by $w_j$, so $R_j\mid m$ if and only if $w_j\mid q$. Any extra length in $\Hh$ forces a boundary length. Thus we need $\gcd(q,D)=1$ and $w_j\nmid q$ throughout the boundary. Apply the Chinese remainder theorem to finite subsets and bound the omitted upper density by the tail of $\sum w_j^{-1}$. Counting $m\le x$ amounts to counting these $q\le x/M(S)$, so we divide the density for $q$ by $M(S)$ to get \eqref{atom}.}
+{写 $m=M(S)q$。加入 $j\in\partial S$ 使 $M(S)$ 乘以 $w_j$，故 $R_j\mid m$ 当且仅当 $w_j\mid q$。任何额外的可用长度都迫使某个边界长度出现。因此只需 $\gcd(q,D)=1$ 且所有边界权重均不整除 $q$。对有限子集应用中国剩余定理，用 $\sum w_j^{-1}$ 的尾和控制遗漏部分的上密度，再将 $q$ 的密度除以 $M(S)$ 即得式~\eqref{atom}，因为 $m\le x$ 等价于 $q\le x/M(S)$。}
+\end{proof}
+\tr{The set $\Hh$ excludes the multiples of finitely many first indices $r(p)>1$ for primes $p\mid D$ that occur. Hence it is periodic and contains infinitely many lengths. Its first $n$ elements form an admissible set. Each $S$ is realized by $M(S)$ itself. Summing \eqref{atom} over $|S|=n$ gives $\rho_n>0$, since the upper density lost by discarding lengths $j>L$ is at most $\sum_{j>L}R_j^{-1}\to0$. Also $B_n=\min_{|S|=n}M(S)$ over admissible sets.}
+{$\Hh$ 只排除有限个首次出现下标 $r(p)>1$ 的倍数，这里 $p\mid D$ 且 $p$ 在某个全 1 数中出现。因此 $\Hh$ 具有周期性且是无限集，前 $n$ 个元素构成容许集。每个 $S$ 都由 $M(S)$ 自身实现。对 $|S|=n$ 求和得 $\rho_n>0$，因为舍弃含有长度 $j>L$ 的模式所损失的上密度至多为 $\sum_{j>L}R_j^{-1}\to0$。此外 $B_n=\min_{|S|=n}M(S)$，极小值取遍容许集。}

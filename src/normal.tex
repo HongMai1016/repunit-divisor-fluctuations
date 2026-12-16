@@ -1,0 +1,41 @@
+\newpage
+\section{\tr{Typical size after reordering}{重排后的通常大小}}
+\tr{The two multiplicities in the preceding section have different roles. The number $r_t$ is the size of an eligible level. The number $a_t$ counts all preimages of $t$, including those lengths excluded by the sieve. This distinction allows us to use a theorem for unrestricted preimages without assuming that a fixed fraction of them survive.}
+{上一节的两种重数各有作用。$r_t$ 是一层中可用下标的个数，$a_t$ 则统计 $t$ 的全部原像，包括被筛去的长度。区分这两者使我们可以使用关于全部原像的定理，无须假设其中有固定比例通过筛选。}
+
+\begin{proof}[\tr{Proof of \eqref{normal}}{式~\eqref{normal} 的证明}]
+\tr{Order $j\in\J$ by $(\ph(j),j)$ and call the $k$th index $j_k$. Thus $\ph(j_k)=t_k$. By Luca and Pollack~\cite[Theorem 1.1]{LP}, for each fixed $\eta>0$ one has}
+{将 $j\in\J$ 按 $(\ph(j),j)$ 的字典序排列，记第 $k$ 个下标为 $j_k$，则 $\ph(j_k)=t_k$。由 Luca 与 Pollack~\cite[定理 1.1]{LP}，对每个固定的 $\eta>0$，有}
+\begin{equation}\label{LP}
+ K(j)^{1/2-\eta}<a_{\ph(j)}<K(j)^{3/2+\eta}
+\end{equation}
+\tr{outside a set of positive integers $j$ of natural density zero.}
+{其中允许去掉一个自然密度为零的正整数 $j$ 的集合。}
+
+\tr{An arbitrary permutation need not preserve a density-zero set. Here it suffices to count the exceptional $j_k$ for $k\le X$. For each fixed $M>1$, those below $MX$ contribute $o_M(X)$. Since $t_k\le c_1X$ for $k\le X$, \eqref{dyad} gives $O(X/M)$ further indices for $M>c_1$. Divide by $X$, take the upper limit and then let $M\to\infty$. Thus \eqref{LP} applies to $j_k$ for almost all $k$.}
+{任意重排未必保持零密度。这里需统计 $k\le X$ 时落入例外集的 $j_k$。固定 $M>1$，不超过 $MX$ 的部分只贡献 $o_M(X)$。又因 $k\le X$ 时 $t_k\le c_1X$，当 $M>c_1$ 时，由式~\eqref{dyad} 可知其余部分至多贡献 $O(X/M)$。除以 $X$ 后先取上极限，再令 $M\to\infty$。故对几乎所有 $k$，式~\eqref{LP} 可用于 $j_k$。}
+
+\tr{Furthermore $t_k\le j_k\le2t_k^2$ and $t_k\asymp n=k+1$. Since $\log K(x)=(\log\log x)^2\log\log\log x$, these bounds imply $\log K(j_k)\sim\log K(n)$. Only this logarithmic comparison is needed.}
+{此外，$t_k\le j_k\le2t_k^2$ 且 $t_k\asymp n=k+1$。因 $\log K(x)=(\log\log x)^2\log\log\log x$，这些界给出 $\log K(j_k)\sim\log K(n)$。这里仅需比较两者的对数。}
+
+\tr{Take $\beta=1/2$ in Theorem~\ref{compare}. For $u\ge0$, Markov's inequality gives}
+{在定理~\ref{compare} 中取 $\beta=1/2$。对 $u\ge0$，马尔可夫不等式给出}
+\begin{equation}\label{exptail}
+ \frac1X\#\{k\le X:|\log L_{k+1}-\log a_{t_k}|>u\}\ll e^{-u/2}.
+\end{equation}
+\tr{Set $u=\log\log X$ and discard $k<\sqrt X$. It follows that $|\log L_n-\log a_{t_k}|\le 2\log\log n$ for almost all $n$. This error is $o(\log K(n))$. Given $\eps>0$, take $0<\eta<\min(\eps/4,1/8)$ in \eqref{LP}. Thus outside a set of density zero,}
+{令 $u=\log\log X$，略去 $k<\sqrt X$。于是对几乎所有 $n$，有 $|\log L_n-\log a_{t_k}|\le 2\log\log n$。误差为 $o(\log K(n))$。给定 $\eps>0$，在式~\eqref{LP} 中取 $0<\eta<\min(\eps/4,1/8)$。故除去零密度集合后，有}
+\[
+ K(n)^{1/2-2\eta}<L_n<K(n)^{3/2+2\eta}.
+\]
+\tr{The lower bound tends to infinity. Hence $\log Q_n=L_n-1$ there for large $n$, which gives \eqref{normal} and completes Theorem~\ref{main}.}
+{下界趋于无穷，因此在上述集合之外，对充分大的 $n$ 有 $\log Q_n=L_n-1$，从而得到式~\eqref{normal}，定理~\ref{main} 得证。}
+\end{proof}
+
+\lead{Two ways to sample.}{两种取样方式。}
+\tr{The lower limit came from averaging over integer thresholds $y$, most of which are far from occupied levels in the sense of \eqref{U}. In contrast, an index $k$ visits level $t$ exactly $r_t$ times in a complete block. This extra weight is the reason the two limits can coexist.}
+{求下极限时按整数阈值 $y$ 平均，在式~\eqref{U} 的意义下，多数阈值远离非空层。按下标 $k$ 取样时，一个完整的层 $t$ 被访问恰好 $r_t$ 次。两种取样赋予各层的权重不同，这正是两种极限现象能够共存的原因。}
+
+\lead{A check independent of \eqref{LP}.}{不依赖式~\eqref{LP} 的检验。}
+\tr{For each fixed $M>0$, Lemma~\ref{exchange} implies that $Q_n\le M$ forces $d=O_M(1)$. Each occupied level therefore supplies only $O_M(1)$ such positions. Up to $X$ their total number is $O_M(V(c_1X))=o(X)$. Thus even without the typical multiplicity estimate, the lower limit coexists with divergence in natural density.}
+{对任意固定 $M>0$，由引理~\ref{exchange} 可知 $Q_n\le M$ 蕴含 $d=O_M(1)$，因此每个非空层至多给出 $O_M(1)$ 个这样的位置。在 $X$ 以内，其总数为 $O_M(V(c_1X))=o(X)$。可见即使不用通常重数估计，也能证明有限下极限与自然密度意义下趋于无穷这两个现象并存。}

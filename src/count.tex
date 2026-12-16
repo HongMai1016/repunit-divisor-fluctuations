@@ -1,0 +1,42 @@
+\newpage
+\section{\tr{Counting the eligible lengths}{可用长度的计数}}
+\tr{For each positive integer $s$ let $a_s$ count all positive $j$ with $\ph(j)=s$, and $r_s$ those in $\J$. Write $A(x)=\sum_{s\le x}a_s$ and $N(x)=\sum_{s\le x}r_s$. We need a version of the classical estimate for $A(x)$~\cite{Bat} that allows a periodic restriction on $j$. We include the proof to control the change of ordering in Section 6.}
+{记 $a_s$ 为满足 $\ph(j)=s$ 的正整数 $j$ 的个数，$r_s$ 为其中属于 $\J$ 者的个数。令 $A(x)=\sum_{s\le x}a_s$，$N(x)=\sum_{s\le x}r_s$。我们需要在 $A(x)$ 的经典估计~\cite{Bat} 中对 $j$ 施加周期限制。为控制第 6 节中的重排，下面给出证明。}
+
+\begin{lemma}\label{cnt}
+\tr{Let $P$ be a period of $\Hh$ and $f_y(j)=\prod_{p\mid j,\ p\le y}p/(p-1)$. With $P_y=\lcm(P,\prod_{p\le y}p)$ one has}
+{设 $P$ 是 $\Hh$ 的一个周期，$f_y(j)=\prod_{p\mid j,\ p\le y}p/(p-1)$。令 $P_y=\lcm(P,\prod_{p\le y}p)$，则}
+\begin{equation}\label{kappa}
+ N(x)\sim \kappa x,\qquad
+ \kappa=\lim_{y\to\infty}\frac1{P_y}
+    \sum_{\substack{1\le j\le P_y\\ j\in\Hh}}f_y(j)>0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\tr{Put $f(j)=j/\ph(j)$. Expanding over squarefree divisors with nonnegative coefficients gives, uniformly in $Y\ge1$,}
+{令 $f(j)=j/\ph(j)$。按无平方因子的约数展开非负系数乘积，可得对 $Y\ge1$ 一致成立的估计}
+\begin{align}
+ \sum_{j\le Y} f(j)^2
+ &\le Y\prod_p\left(1+\frac{(p/(p-1))^2-1}p\right)\ll Y,\label{moment}\\
+ \sum_{j\le Y}(f(j)-f_y(j))
+ &\le Y\left(C-\prod_{p\le y}\left(1+\frac1{p(p-1)}\right)\right)=Y D_y,\label{tail}
+\end{align}
+\tr{where $C=\prod_p(1+1/(p(p-1)))=\zeta(2)\zeta(3)/\zeta(6)$ and $D_y\to0$. Each term supported on multiples of $d$ occurs at most $Y/d$ times. The averages in \eqref{kappa} increase from at least the positive density of $\Hh$ and are bounded by $C$.}
+{其中 $C=\prod_p(1+1/(p(p-1)))=\zeta(2)\zeta(3)/\zeta(6)$，且 $D_y\to0$。每个只在 $d$ 的倍数上出现的项至多出现 $Y/d$ 次。式~\eqref{kappa} 的平均值单调不减，下界为 $\Hh$ 的正密度，上界为 $C$。}
+
+\tr{Let $N_y(x)$ count $j\in\J$ with $j\le x f_y(j)$. Counting each residue class separately gives $N_y(x)=\kappa_y x+O(P_y)$, with $\kappa_y$ the indicated average. For $M>1$ and $x\ge1$, \eqref{moment} bounds the number of $j> Mx$ with $\ph(j)\le x$ by}
+{记 $N_y(x)$ 为满足 $j\le xf_y(j)$ 的 $j\in\J$ 的个数。按剩余类分别计数，得 $N_y(x)=\kappa_y x+O(P_y)$，其中 $\kappa_y$ 为上述平均值。对 $M>1$ 和 $x\ge1$，由式~\eqref{moment}，满足 $j>Mx$ 且 $\ph(j)\le x$ 的整数个数至多为}
+\begin{equation}\label{dyad}
+ \sum_{i\ge0}(2^iM)^{-2}\sum_{j\le 2^{i+1}Mx} f(j)^2\ll x/M .
+\end{equation}
+\tr{Below $Mx$, at most $MxD_y/\eta$ indices have $f(j)>(1+\eta)f_y(j)$, by \eqref{tail} and $f_y\ge1$. Thus for fixed $\eta>0$,}
+{当 $j\le Mx$ 时，由式~\eqref{tail} 及 $f_y\ge1$，满足 $f(j)>(1+\eta)f_y(j)$ 的下标至多有 $MxD_y/\eta$ 个。故对固定的 $\eta>0$，}
+\[
+ N_y(x)\le N(x)\le N_y((1+\eta)x)+MxD_y/\eta+O(x/M).
+\]
+\tr{Divide by $x$ and take upper and lower limits as $x\to\infty$. Then let $y\to\infty$, $M\to\infty$ and $\eta\downarrow0$, in that order.}
+{除以 $x$，取 $x\to\infty$ 时的上下极限。再依次令 $y\to\infty$、$M\to\infty$ 和 $\eta\downarrow0$。}
+\end{proof}
+
+\tr{For $D=1$ this gives $A(x)\sim Cx$ after restoring the index 1. For $(b,D)=(10,210)$ the eligible lengths are $3\nmid j$, since 10 has order 6 modulo 7 and $R_j\equiv j\pmod3$. The factor $7/6$ at 3 is replaced by $2/3$, giving $\kappa=4C/7$.}
+{当 $D=1$ 时，补回下标 1 得 $A(x)\sim Cx$。当 $(b,D)=(10,210)$ 时，因 10 模 7 的阶为 6 且 $R_j\equiv j\pmod3$，可用长度恰为 $3\nmid j$。素数 3 处的因子由 $7/6$ 换成 $2/3$，所以 $\kappa=4C/7$。}

@@ -1,0 +1,42 @@
+\newpage
+\section{\tr{A coefficient formula with exponential accuracy}{指数精度的系数公式}}
+\tr{Length 1 is always present. Here a choice $S\subset\J$ represents the length set $\{1\}\cup S$, so a count of $n$ requires $k=n-1$ chosen indices. Keep all divisibility constraints within levels and drop the constraints between different levels. Let $P(x)$ be the product of one factor per singleton or pair, respectively, over all levels of $\J$,}
+{长度 1 总会出现。本节的选择 $S\subset\J$ 代表长度集 $\{1\}\cup S$，所以计数为 $n$ 时要选取 $k=n-1$ 个下标。保留各层内部的所有整除约束，去掉不同层之间的约束。对 $\J$ 的所有层，每个单点和每个二元组分别取下列因子，将它们相乘得到 $P(x)$，}
+\[
+ 1+x/w_j,\qquad 1+x/w_j+x^2/(w_jw_{2j})\quad(j\ \text{\tr{odd}{为奇数}}).
+\]
+\tr{The product converges absolutely for fixed $x$ by \eqref{weights}. Put $z=b^t$ with $t=t_k$ and $k=n-1$. For $s_i=\ph(i)$ define}
+{由式~\eqref{weights}，对固定 $x$，该乘积绝对收敛。令 $z=b^t$，其中 $t=t_k$ 且 $k=n-1$。记 $s_i=\ph(i)$，定义}
+\[
+ e_i=\frac{w_i}{w_i+z},\qquad p_i=\frac{z}{w_i+z},\qquad
+ \Delta=\sum_{\substack{i,j\in\J,\ i\mid j\\s_i<s_j}}e_i p_j+
+             \sum_{i\in\J}\frac{1}{w_i+z}.
+\]
+\begin{theorem}\label{approx}
+\tr{For every $n\ge2$,}
+{对每个 $n\ge2$，有}
+\begin{equation}\label{global}
+ 0\le B_n[x^k]P(x)-Q_n/\A\le U_n(z)\Delta
+       \le b^{-t/2+o(t)}\quad(n\to\infty).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\tr{For clarity, put $\omega(S)=\prod_{i\in S}(z/w_i)$ for a finite $S\subset\J$. Then $B_nz^{-k}\omega(S)=B_n/\prod_{i\in S}w_i$ when $|S|=k$. The scaled coefficient $B_n[x^k]P(x)$ counts every admissible choice with this latter weight before multiplying by the boundary product in \eqref{atom}. It also counts choices violating divisibility across levels. Both corrections have the same sign.}
+{具体而言，对有限集 $S\subset\J$ 记 $\omega(S)=\prod_{i\in S}(z/w_i)$。当 $|S|=k$ 时，$B_nz^{-k}\omega(S)=B_n/\prod_{i\in S}w_i$。乘积 $B_n[x^k]P(x)$ 按后一权重计入每个符合条件的选择，尚未乘上式~\eqref{atom} 中的边界乘积。它还计入了违反跨层整除约束的选择。两类修正的符号相同。}
+
+\tr{In the unrestricted product of \eqref{U}, the proportion of the weight at $z$ with $i$ omitted is $e_i$ and that with $j$ present is $p_j$. Choices at different indices are independent under these product weights. Any inadmissible choice in $P$ has some $i\mid j$ on different levels, with $i$ missing and $j$ present. Summing the unrestricted weights of these events bounds the excess from all such choices. For admissible choices the loss from the boundary product in \eqref{atom} is at most the sum of $1/w_i$ over missing indices. Its weighted bound uses $e_i/w_i=1/(w_i+z)$.}
+{在式~\eqref{U} 的无限制乘积中，于 $z$ 处不选 $i$ 的权重比例为 $e_i$，选入 $j$ 的比例为 $p_j$。在这种乘积权重下，不同下标的选择相互独立。$P$ 中的每个非容许选择都必有不同层的 $i\mid j$，其中漏选了 $i$ 却选了 $j$。对这些事件的无限制权重求和即可控制此类多计。对容许选择，式~\eqref{atom} 中边界乘积造成的损失至多为全部未选下标的 $1/w_i$ 之和，加权后利用 $e_i/w_i=1/(w_i+z)$ 即可。}
+
+\tr{Restricting to degree $k$ only lowers each nonnegative evaluation bound, after normalization by $B_n z^{-k}$. This proves the first two inequalities. All bounds follow first for finite sums of events and then by monotone convergence.}
+{乘以 $B_n z^{-k}$ 归一化以后，只取次数为 $k$ 的项只会使每个非负取值上界减小。这就证明了前两个不等式。各项估计均可先对有限个事件求和，再用单调收敛。}
+
+\tr{For the asymptotic bound, $r_s\le 2s^2$ gives $\sum_j p_j\ll t^3$ and $\sum_{s_i\le t/2}e_i\ll t^2b^{-t/2}$. These control all pairs with $s_i\le t/2$. In the remaining pairs $s_j\ge2s_i>t$. Their contribution is}
+{为估计渐近误差，由 $r_s\le2s^2$ 得 $\sum_j p_j\ll t^3$ 和 $\sum_{s_i\le t/2}e_i\ll t^2b^{-t/2}$。这控制了所有 $s_i\le t/2$ 的下标对。对其余下标对，有 $s_j\ge2s_i>t$。它们的贡献为}
+\[
+ \ll\sum_{s>t/2}s^2 b^{\min(0,s-t)}
+           \sum_{u\ge2s} u^2 b^{t-u}
+ \ll\sum_{s>t/2}s^4 b^{-s}\ll t^4 b^{-t/2}.
+\]
+\tr{The boundary sum is $O(t^3 b^{-t})$ by splitting at $t$. Finally $U_n(z)\le\exp(2H(t))=\exp(o(t))$ by Section 4.}
+{边界和在 $t$ 处分割后为 $O(t^3 b^{-t})$。最后由第 4 节有 $U_n(z)\le\exp(2H(t))=\exp(o(t))$。}
+\end{proof}

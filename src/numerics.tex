@@ -1,0 +1,34 @@
+\newpage
+\section{\tr{Finite enclosures and checks}{有限计算与区间核验}}
+\tr{Take $(b,D)=(10,210)$. Truncate at totient level $J=200$, writing $P_J,U_J,\Delta_J$ for the finite products and sums in Section 7. Here $U_J$ retains the multiplier $B_n z^{-k}$. For $t\le144$, let}
+{取 $(b,D)=(10,210)$。在欧拉函数值 $J=200$ 处截断，第 7 节相应的有限乘积与和记为 $P_J,U_J,\Delta_J$。其中 $U_J$ 仍保留因子 $B_n z^{-k}$。对 $t\le144$，令}
+\[
+ C_J=B_n[x^k]P_J(x),\qquad
+ \delta_J=8(J+1)^2\,10^{t-J-1}<1/2.
+\]
+\tr{The bound $r_s\le2s^2$ yields $\sum_{s_j>J}z/w_j\le\delta_J$, since $\sum_{i\ge0}(i+1)^2 10^{-i}<2$. We obtain}
+{由 $r_s\le2s^2$ 得 $\sum_{s_j>J}z/w_j\le\delta_J$，因为 $\sum_{i\ge0}(i+1)^2 10^{-i}<2$。于是}
+\begin{equation}\label{effective}
+ C_J-U_J(\Delta_J+\delta_J)\le Q_n/\A\le C_J+2U_J\delta_J .
+\end{equation}
+\tr{For the lower bound use just the finite choices. All their divisors have level at most $J$, and the remaining boundary loss is bounded by $\sum_{s_i>J}1/w_i\le\delta_J$. For the upper bound, choices using any higher level cost at most $U_J(e^{\delta_J}-1)\le 2U_J\delta_J$.}
+{下界只需保留有限选择。所选长度的约数均在第 $J$ 层及以下，剩余边界损失由 $\sum_{s_i>J}1/w_i\le\delta_J$ 控制。对上界，用到更高层的选择总贡献至多为 $U_J(e^{\delta_J}-1)\le2U_J\delta_J$。}
+
+\begin{center}\includegraphics[width=.99\linewidth]{series.pdf}\end{center}
+{\small\noindent\textbf{\tr{Figure 1.}{图 1。}}\enspace
+\tr{Midpoints of the enclosures for $Q_n$ at $33\le n\le162$. The horizontal line marks $8/35$. The highlighted indices 135 and 139 belong to the same totient level.}
+{$33\le n\le162$ 时 $Q_n$ 的区间中点。横线标出 $8/35$。突出显示的下标 135 和 139 属于同一欧拉函数值层。}\par}
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $t$ & $h/r_t$ & \tr{Lower bound}{$Q_n$ 下界} & \tr{Upper bound}{$Q_n$ 上界}\\
+\midrule
+85  &72  & $8/8$ &0.228572526210121 &0.228572526210122\\
+135 &120 & $5/9$ &9.618078803287711 &9.618078803287712\\
+139 &120 & $9/9$ &0.228572760701262 &0.228572760701263\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tr{The accompanying code enumerates prime powers using $\ph(p^a)=p^{a-1}(p-1)$ and retains 227 eligible indices above 1. It uses integer polynomials with a common denominator and rounds bounds outwards. Before display rounding, all 130 enclosures lay inside the corresponding moving-window bounds. Both computations are included in the repository. The proofs do not depend on the computations.}
+{配套程序利用 $\ph(p^a)=p^{a-1}(p-1)$ 枚举素数幂，保留了大于 1 的 227 个可用下标。程序使用统一分母的整系数多项式，向外舍入各界。显示舍入前，全部 130 个区间均落在对应的移动窗口界内。两种算法的实现均随稿提供。证明不依赖数值计算。}
